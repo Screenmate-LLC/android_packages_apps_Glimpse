@@ -31,6 +31,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.appbar.AppBarLayout
@@ -105,7 +106,10 @@ class ViewActivity : AppCompatActivity(R.layout.activity_view) {
     }
 
     private val exoPlayerLazy = lazy {
-        ExoPlayer.Builder(this).build().apply {
+        ExoPlayer.Builder(
+            this,
+            DefaultRenderersFactory(this).setEnableDecoderFallback(true),
+        ).build().apply {
             repeatMode = ExoPlayer.REPEAT_MODE_ONE
 
             addListener(exoPlayerListener)
